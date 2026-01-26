@@ -3,28 +3,12 @@ import { Movie, formatCurrency, formatNumber } from "@/data/movies";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { TrendingUp, Calendar, Users, DollarSign, ArrowRight } from "lucide-react";
-import { cn } from "@/lib/utils";
-
-import eclipseImg from "@/assets/movies/eclipse.jpg";
-import canvasImg from "@/assets/movies/canvas.jpg";
-import velocityImg from "@/assets/movies/velocity.jpg";
-import gardenImg from "@/assets/movies/garden.jpg";
-import quantumImg from "@/assets/movies/quantum.jpg";
-import desertImg from "@/assets/movies/desert.jpg";
-
-const movieImages: Record<string, string> = {
-  "1": eclipseImg,
-  "2": canvasImg,
-  "3": velocityImg,
-  "4": gardenImg,
-  "5": quantumImg,
-  "6": desertImg,
-};
 
 interface FeaturedMovieProps {
   movie: Movie;
 }
 
+export function FeaturedMovie({ movie }: FeaturedMovieProps) {
 export function FeaturedMovie({ movie }: FeaturedMovieProps) {
   return (
     <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-card to-cinema-dark border border-border/50">
@@ -32,7 +16,7 @@ export function FeaturedMovie({ movie }: FeaturedMovieProps) {
         {/* Image Section */}
         <div className="relative aspect-[4/5] lg:aspect-auto overflow-hidden">
           <img
-            src={movieImages[movie.id]}
+            src={movie.posterUrl || movieImages[movie.id] || movieImages["1"]}
             alt={movie.title}
             className="h-full w-full object-cover"
           />
@@ -132,7 +116,7 @@ export function FeaturedMovie({ movie }: FeaturedMovieProps) {
             </div>
             <div className="h-2 rounded-full bg-secondary overflow-hidden">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-primary to-gold-light transition-all duration-500"
+                className="h-full rounded-full bg-indigo-600 transition-all duration-500"
                 style={{ width: `${movie.fundingProgress}%` }}
               />
             </div>
@@ -143,7 +127,7 @@ export function FeaturedMovie({ movie }: FeaturedMovieProps) {
 
           {/* CTA */}
           <Link to={`/movie/${movie.id}`}>
-            <Button variant="gold" size="lg" className="w-full sm:w-auto">
+            <Button size="lg" className="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white">
               Invest Now
               <ArrowRight className="h-4 w-4" />
             </Button>

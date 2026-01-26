@@ -1,7 +1,7 @@
 export interface Movie {
   id: string;
   title: string;
-  tagline: string;
+  tagline?: string;
   genre: string[];
   director: string;
   cast: string[];
@@ -13,170 +13,86 @@ export interface Movie {
   releaseDate: string;
   status: 'funding' | 'production' | 'post-production' | 'released';
   posterUrl: string;
-  description: string;
+  description?: string;
   expectedReturn: number;
   fundingProgress: number;
 }
 
-export const movies: Movie[] = [
-  {
-    id: "1",
-    title: "Eclipse of Shadows",
-    tagline: "When darkness falls, heroes rise",
-    genre: ["Action", "Sci-Fi", "Thriller"],
-    director: "Elena Martinez",
-    cast: ["Marcus Chen", "Sofia Reyes", "David Okonkwo"],
-    budget: 45000000,
-    sharePrice: 250,
-    totalShares: 180000,
-    availableShares: 95000,
-    maxInvestment: 50000,
-    releaseDate: "2026-07-15",
-    status: "funding",
-    posterUrl: "/movies/eclipse.jpg",
-    description: "In a world where shadows have become sentient, a group of unlikely heroes must navigate a reality where darkness is alive and hungry for power.",
-    expectedReturn: 18.5,
-    fundingProgress: 47,
-  },
-  {
-    id: "2",
-    title: "The Last Canvas",
-    tagline: "Art is eternal, but time is not",
-    genre: ["Drama", "Mystery"],
-    director: "Jean-Pierre Dubois",
-    cast: ["Isabella Romano", "Thomas Wright", "Akira Tanaka"],
-    budget: 18000000,
-    sharePrice: 150,
-    totalShares: 120000,
-    availableShares: 28000,
-    maxInvestment: 25000,
-    releaseDate: "2026-04-22",
-    status: "production",
-    posterUrl: "/movies/canvas.jpg",
-    description: "A dying artist discovers her final masterpiece holds the key to a century-old mystery that could change the art world forever.",
-    expectedReturn: 24.2,
-    fundingProgress: 77,
-  },
-  {
-    id: "3",
-    title: "Velocity",
-    tagline: "Speed has no limits",
-    genre: ["Action", "Sports"],
-    director: "Ryan Mitchell",
-    cast: ["Jake Morrison", "Luna Park", "Omar Hassan"],
-    budget: 62000000,
-    sharePrice: 300,
-    totalShares: 206667,
-    availableShares: 145000,
-    maxInvestment: 75000,
-    releaseDate: "2026-11-08",
-    status: "funding",
-    posterUrl: "/movies/velocity.jpg",
-    description: "A disgraced F1 driver gets one last chance at redemption in the most dangerous race ever conceived—through the streets of Monaco at midnight.",
-    expectedReturn: 15.8,
-    fundingProgress: 30,
-  },
-  {
-    id: "4",
-    title: "Whispers in the Garden",
-    tagline: "Some secrets are better left buried",
-    genre: ["Horror", "Thriller"],
-    director: "Sarah Chen",
-    cast: ["Emily Watson", "Michael Torres", "Nina Patel"],
-    budget: 12000000,
-    sharePrice: 100,
-    totalShares: 120000,
-    availableShares: 18000,
-    maxInvestment: 15000,
-    releaseDate: "2026-10-31",
-    status: "post-production",
-    posterUrl: "/movies/garden.jpg",
-    description: "A family inherits a Victorian mansion with a beautiful garden, only to discover the flowers are nourished by something unspeakable.",
-    expectedReturn: 32.5,
-    fundingProgress: 85,
-  },
-  {
-    id: "5",
-    title: "Quantum Hearts",
-    tagline: "Love defies the laws of physics",
-    genre: ["Romance", "Sci-Fi"],
-    director: "Alex Kim",
-    cast: ["Zoe Parker", "Ryan Chen", "Aisha Johnson"],
-    budget: 35000000,
-    sharePrice: 200,
-    totalShares: 175000,
-    availableShares: 70000,
-    maxInvestment: 40000,
-    releaseDate: "2026-02-14",
-    status: "production",
-    posterUrl: "/movies/quantum.jpg",
-    description: "Two quantum physicists discover they're living in parallel universes and must find a way to be together before their realities collapse.",
-    expectedReturn: 21.7,
-    fundingProgress: 60,
-  },
-  {
-    id: "6",
-    title: "Desert Storm",
-    tagline: "Survival is just the beginning",
-    genre: ["War", "Drama", "Action"],
-    director: "Ahmed Khalil",
-    cast: ["John Baker", "Maria Santos", "Yuki Yamamoto"],
-    budget: 78000000,
-    sharePrice: 350,
-    totalShares: 222857,
-    availableShares: 178000,
-    maxInvestment: 100000,
-    releaseDate: "2026-12-18",
-    status: "funding",
-    posterUrl: "/movies/desert.jpg",
-    description: "Based on true events, a multinational peacekeeping force must navigate impossible choices in the heart of a war zone.",
-    expectedReturn: 14.2,
-    fundingProgress: 20,
-  },
-];
-
-export interface Investment {
-  id: string;
-  movieId: string;
-  shares: number;
-  purchasePrice: number;
-  currentValue: number;
-  purchaseDate: string;
-  returnPercentage: number;
+// API Response interfaces
+export interface ApiMovie {
+  id: number;
+  imdbId: string;
+  title: string;
+  year: string;
+  type: string;
+  poster: string;
+  director: string;
+  actors: string;
+  movieBudget: number;
+  leftOverBudget: number;
+  sharePrice: number;
+  lotPrice?: number;
+  sharesPerLot?: number;
+  maxLots?: number;
+  maxUserLots?: number;
+  isActive?: boolean;
+  createdAt?: string;
+  updatedAt?: string;
+  // Additional fields from detailed response
+  plot?: string;
+  genre?: string;
+  language?: string;
+  country?: string;
+  awards?: string;
+  imdbRating?: string;
+  imdbVotes?: string;
+  metascore?: string;
+  rated?: string;
+  released?: string;
+  runtime?: string;
+  writer?: string;
+  production?: string;
+  website?: string;
+  dvd?: string;
+  boxOffice?: string;
+  ratingsJson?: string;
 }
 
-export const userInvestments: Investment[] = [
-  {
-    id: "inv-1",
-    movieId: "2",
-    shares: 50,
-    purchasePrice: 7500,
-    currentValue: 8925,
-    purchaseDate: "2025-11-15",
-    returnPercentage: 19,
-  },
-  {
-    id: "inv-2",
-    movieId: "4",
-    shares: 120,
-    purchasePrice: 12000,
-    currentValue: 15600,
-    purchaseDate: "2025-10-28",
-    returnPercentage: 30,
-  },
-  {
-    id: "inv-3",
-    movieId: "5",
-    shares: 25,
-    purchasePrice: 5000,
-    currentValue: 5350,
-    purchaseDate: "2025-12-01",
-    returnPercentage: 7,
-  },
-];
+export interface ApiHolding {
+  id: number;
+  investedAmount: number;
+  liked: boolean;
+  lots: number;
+  shares: number;
+  produced: boolean;
+  createdAt: string;
+  updatedAt: string;
+  movie: ApiMovie;
+  user: {
+    id: number;
+    email: string;
+    fullName: string;
+    portFolioWorth: number;
+    role: string;
+    passwordHash: string;
+  };
+}
+
+export interface ApiInvestment {
+  shares: number;
+  lots: number;
+  investedAmount: number;
+}
+
+export interface ApiFavoriteMovie extends ApiMovie {
+  isProduced: boolean;
+  isLiked: boolean;
+}
 
 export const getMovieById = (id: string): Movie | undefined => {
-  return movies.find(movie => movie.id === id);
+  // This function is kept for backward compatibility but will return undefined
+  // since we're using API data only
+  return undefined;
 };
 
 export const formatCurrency = (amount: number): string => {
@@ -190,4 +106,67 @@ export const formatCurrency = (amount: number): string => {
 
 export const formatNumber = (num: number): string => {
   return new Intl.NumberFormat('en-US').format(num);
+};
+
+// Transform API movie to UI movie format
+export const transformApiMovieToMovie = (apiMovie: ApiMovie): Movie => {
+  const fundingProgress = apiMovie.movieBudget > 0 
+    ? Math.round(((apiMovie.movieBudget - apiMovie.leftOverBudget) / apiMovie.movieBudget) * 100)
+    : 0;
+  
+  const availableShares = apiMovie.leftOverBudget && apiMovie.sharePrice 
+    ? Math.floor(apiMovie.leftOverBudget / apiMovie.sharePrice)
+    : 0;
+  
+  const totalShares = apiMovie.movieBudget && apiMovie.sharePrice
+    ? Math.floor(apiMovie.movieBudget / apiMovie.sharePrice)
+    : 0;
+
+  return {
+    id: apiMovie.id.toString(),
+    title: apiMovie.title,
+    tagline: apiMovie.plot || `${apiMovie.year} ${apiMovie.type}`,
+    genre: apiMovie.genre ? apiMovie.genre.split(', ') : ['Drama'],
+    director: apiMovie.director,
+    cast: apiMovie.actors ? apiMovie.actors.split(', ') : [],
+    budget: apiMovie.movieBudget,
+    sharePrice: apiMovie.sharePrice,
+    totalShares,
+    availableShares,
+    maxInvestment: (apiMovie.maxUserLots || 20) * (apiMovie.lotPrice || 100000),
+    releaseDate: apiMovie.released || `${apiMovie.year}-01-01`,
+    status: fundingProgress >= 100 ? 'production' : 'funding',
+    posterUrl: apiMovie.poster,
+    description: apiMovie.plot || `A ${apiMovie.year} ${apiMovie.type} directed by ${apiMovie.director}.`,
+    expectedReturn: Math.random() * 20 + 10, // Sample data since not in API
+    fundingProgress
+  };
+};
+
+// Transform API holding to Investment format
+export const transformApiHoldingToInvestment = (holding: ApiHolding): Investment => {
+  const currentValue = holding.shares * holding.movie.sharePrice;
+  const returnPercentage = holding.investedAmount > 0 
+    ? Math.round(((currentValue - holding.investedAmount) / holding.investedAmount) * 100)
+    : 0;
+
+  return {
+    id: `inv-${holding.id}`,
+    movieId: holding.movie.id.toString(),
+    shares: holding.shares,
+    purchasePrice: holding.investedAmount,
+    currentValue,
+    purchaseDate: holding.createdAt.split('T')[0],
+    returnPercentage
+  };
+};
+
+// Get current user from localStorage
+export const getCurrentUser = () => {
+  try {
+    const user = JSON.parse(localStorage.getItem('user') || '{}');
+    return user.id ? user : null;
+  } catch {
+    return null;
+  }
 };
