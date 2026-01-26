@@ -1,5 +1,5 @@
 import { useParams, Link } from "react-router-dom";
-import { Header } from "../components/layout/Header";
+import Header from "../components/layout/Header";
 import { Button } from "../components/ui/button";
 import { Badge } from "../components/ui/badge";
 import { Input } from "../components/ui/input";
