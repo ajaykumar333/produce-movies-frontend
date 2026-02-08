@@ -1813,6 +1813,104 @@ a:focus, button:focus, .nav-button:focus, .btn:focus {
   margin-top: 1rem;
 }
 
+/* Investment Details Grid Fix */
+.investment-selector-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.investment-type-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1rem;
+  border: 1px solid #e2e8f0;
+  background: white;
+  color: #64748b;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.investment-type-button:first-child {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  border-right: none;
+}
+
+.investment-type-button:last-child {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.investment-type-button.active {
+  background-color: #6366f1;
+  color: white;
+  border-color: #6366f1;
+}
+
+.investment-type-button:hover:not(.active) {
+  background-color: #f8fafc;
+  border-color: #d1d5db;
+}
+
+.shares-selector-container {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.shares-input-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.shares-input {
+  width: 6rem;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  height: 3rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 0.75rem;
+  background-color: white;
+}
+
+.shares-input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.shares-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid #e2e8f0;
+  background: white;
+  color: #64748b;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.shares-button:hover:not(:disabled) {
+  background-color: #f8fafc;
+  border-color: #d1d5db;
+}
+
+.shares-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 /* Transactions Page Styles */
 .transactions-container {
   background-color: white;

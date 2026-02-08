@@ -260,26 +260,26 @@ export default function MovieDetails() {
             {/* Right Column - Investment Card */}
             <div className="lg-col-span-1">
               <div className="sticky top-24 p-6 rounded-2xl bg-white border border-slate-200">
-                <h3 className="text-xl font-semibold text-slate-900 mb-6">
-                  Invest in This Film
-                </h3>
-
+              
                 {/* Current Holdings */}
                 {userInvestment && (
-                  <div className="p-4 rounded-xl bg-indigo-50 border border-indigo-200 mb-6">
-                    <h4 className="font-medium text-indigo-900 mb-3">Your Current Holdings</h4>
-                    <div className="space-y-2">
-                      <div className="flex justify-between text-sm">
-                        <span className="text-indigo-700">Shares Owned</span>
-                        <span className="font-semibold text-indigo-900">{userInvestment.shares || 0}</span>
+                  <div className="mb-6">
+                    <h4 className="font-medium text-slate-900 mb-4">Your Current Holdings</h4>
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="p-4 rounded-xl bg-white border border-slate-200 text-center">
+                        <Users className="h-6 w-6 text-slate-500 mx-auto mb-2" />
+                        <p className="text-xs text-slate-500 mb-1">Shares Owned</p>
+                        <p className="font-semibold text-slate-900">{userInvestment.shares || 0}</p>
                       </div>
-                      <div className="flex justify-between text-sm">
-                        <span className="text-indigo-700">Lots Owned</span>
-                        <span className="font-semibold text-indigo-900">{userInvestment.lots || 0}</span>
+                      <div className="p-4 rounded-xl bg-white border border-slate-200 text-center">
+                        <Calendar className="h-6 w-6 text-slate-500 mx-auto mb-2" />
+                        <p className="text-xs text-slate-500 mb-1">Lots Owned</p>
+                        <p className="font-semibold text-slate-900">{userInvestment.lots || 0}</p>
                       </div>
-                      <div className="flex justify-between text-sm">
-                        <span className="text-indigo-700">Total Investment</span>
-                        <span className="font-semibold text-indigo-900">{formatCurrency(userInvestment.investedAmount || 0)}</span>
+                      <div className="p-4 rounded-xl bg-white border border-slate-200 text-center col-span-2">
+                        <DollarSign className="h-6 w-6 text-indigo-600 mx-auto mb-2" />
+                        <p className="text-xs text-slate-500 mb-1">Total Investment</p>
+                        <p className="font-semibold text-slate-900">{formatCurrency(userInvestment.investedAmount || 0)}</p>
                       </div>
                     </div>
                   </div>
@@ -290,14 +290,14 @@ export default function MovieDetails() {
                   <label className="text-sm text-slate-600 mb-3 block">
                     Investment Type
                   </label>
-                  <div className="flex gap-1">
+                  <div className="investment-selector-grid">
                     <button
                       type="button"
                       onClick={() => {
                         setInvestmentType('shares');
                         setShares(1);
                       }}
-                      className={`nav-button ${
+                      className={`investment-type-button ${
                         investmentType === 'shares' ? 'active' : ''
                       }`}
                     >
@@ -309,7 +309,7 @@ export default function MovieDetails() {
                         setInvestmentType('lots');
                         setShares(1);
                       }}
-                      className={`nav-button ${
+                      className={`investment-type-button ${
                         investmentType === 'lots' ? 'active' : ''
                       }`}
                     >
